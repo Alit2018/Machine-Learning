@@ -1,0 +1,18 @@
+import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
+
+#hours of exercise/hours of watchings ports
+
+x = [[1, 2], [2, 3], [3, 3], [6, 7], [7, 8]]
+y = [0, 0, 0, 1, 1]
+
+model = LogisticRegression()
+model.fit(x,y)
+
+prediction = model.predict([[5,5]])
+probability = model.predict_proba([[5,5]])
+
+print(probability)
+print(prediction)
