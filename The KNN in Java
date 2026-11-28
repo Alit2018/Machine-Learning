@@ -1,0 +1,18 @@
+import smile.classification.KNN;
+//Smileis the closest to scikit-learn in syntax and speed
+
+public class SmileKNN {
+    public static void main(String[] args) {
+        double[][] X = {{1, 2}, {2, 3}, {3, 3}, {6, 7}, {7, 8}};
+        int[] y = {0, 0, 0, 1, 1};
+
+        // 1. Fit the model in one line (k = 3)
+        KNN<double[]> model = KNN.fit(X, y, 3);
+
+        // 2. Predict a new point in one line
+        int prediction = model.predict(new double[]{5, 6});
+        
+        System.out.println("Predicted class: " + prediction); 
+        // Output: 1
+    }
+}
